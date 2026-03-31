@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Basic Math Tools</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: #020617;
+}
+
+/* NOISE */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/noise.png");
+    opacity: 0.07;
+    z-index: 1;
+}
+
+/* BLOBS */
+.blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    filter: blur(120px);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 12s infinite alternate;
+}
+.blob1 { background:#ff00aa; top:10%; left:10%; }
+.blob2 { background:#ff5f6d; bottom:10%; left:20%; }
+.blob3 { background:#7c3aed; top:40%; right:10%; }
+
+@keyframes float {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(80px,-60px); }
+}
+
+/* PARTICLES */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: move 10s linear infinite;
+}
+@keyframes move {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+
+/* CENTER */
+.center {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GLASS CARD */
+.card {
+    z-index: 2;
+    width: 320px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(30,41,59,0.5);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #1e293b;
+    color: white;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    transition: 0.3s;
+}
+.btn:hover {
+    box-shadow: 0 0 20px #3b82f6;
+    transform: scale(1.05);
+}
+
+/* RESULT */
+.result {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #334155;
+    color: white;
+}
+
+/* NAV */
+.link {
+    display:block;
+    margin-top:10px;
+    color:#38bdf8;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<script>
+for (let i=0;i<30;i++){
+ let p=document.createElement("div");
+ p.className="particle";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(p);
+}
+</script>
+
+<div class="center">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

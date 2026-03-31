@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Basic Math Tools</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* MATRIX BACKGROUND */
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    z-index: 1;
+
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,0.5),
+        0 0 10px rgba(59,130,246,0.2);
+}
+
+/* TITLE */
+h2 {
+    color: #f8fafc;
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ✅ CORRECT PLACE -->
+<canvas id="matrix"></canvas>
+
+<div class="card">
+    <h2>✨Basic Maths Tools</h2>
+
+    <a href="/prime" class="btn">Prime Checker</a>
+    <a href="/calculator" class="btn">Calculator</a>
+    <a href="/evenodd" class="btn">Even / Odd</a>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 14;
+const columns = Math.floor(canvas.width / fontSize);
+
+const drops = Array(columns).fill(1);
+
+function draw() {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.1)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#22c55e";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>

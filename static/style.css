@@ -1,0 +1,90 @@
+/* BODY (DARK CLEAN) */
+body {
+    margin: 0;
+    height: 100vh;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
+
+    /* subtle glow */
+    box-shadow:
+        0 0 20px rgba(0,0,0,0.5),
+        0 0 15px rgba(59,130,246,0.2);
+}
+
+/* TITLE */
+h3 {
+    color: #f8fafc;
+    margin-bottom: 15px;
+}
+
+/* DISPLAY */
+#display {
+    background: #020617;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* BUTTON GRID */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* BUTTON BASE */
+button {
+    height: 55px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    transition: 0.1s;
+}
+
+/* COLORS */
+.num {
+    background: #475569;
+    color: white;
+}
+
+.op {
+    background: #facc15;
+    color: black;
+}
+
+.eq {
+    background: #22c55e;
+    color: white;
+}
+
+.clear {
+    background: #ef4444;
+    color: white;
+}
+
+/* CLICK EFFECT */
+button:active {
+    transform: scale(0.95);
+}
+
+/* BACK LINK */
+a {
+    display: block;
+    margin-top: 10px;
+    color: #38bdf8;
+    text-align: center;
+}

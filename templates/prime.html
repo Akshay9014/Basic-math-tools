@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+
+<h3>Prime Checker</h3>
+
+<input id="n">
+<button onclick="check()">Check</button>
+
+<div id="res" class="result" style="display:none;"></div>
+
+<a href="/" class="link">⬅ Back</a>
+
+</div>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow:
+        0 0 25px rgba(0,0,0,0.5),
+        0 0 10px rgba(59,130,246,0.2);
+}
+
+/* TITLE */
+h3 {
+    color: #f8fafc;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #020617;
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+/* RESULT */
+.result {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #334155;
+    color: white;
+}
+
+/* BACK */
+a {
+    display: block;
+    margin-top: 10px;
+    color: #38bdf8;
+}
+</style>
+<script>
+function check(){
+    let input = document.getElementById("n").value;
+    let res = document.getElementById("res");
+
+    if(input === ""){
+        res.innerText = "Enter a number";
+    } else {
+        let n = parseInt(input);
+
+        if(n < 2){
+            res.innerText = "Not Prime";
+        } else {
+            let prime = true;
+            for(let i = 2; i <= Math.sqrt(n); i++){
+                if(n % i === 0){
+                    prime = false;
+                    break;
+                }
+            }
+            res.innerText = prime ? "Prime Number" : "Not Prime";
+        }
+    }
+
+    res.style.display = "block";
+}
+</script>
+{% endblock %}
